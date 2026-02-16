@@ -14,10 +14,11 @@ class Skill(models.Model):
 class QuizQuestion(models.Model):
     skill = models.ForeignKey(Skill, on_delete=models.CASCADE)
     question_text = models.TextField()
-    option_a = models.CharField(max_length=255)
-    option_b = models.CharField(max_length=255)
-    option_c = models.CharField(max_length=255)
-    option_d = models.CharField(max_length=255)
+    option_a = models.TextField()
+    option_b = models.TextField()
+    option_c = models.TextField()
+    option_d = models.TextField()
+
     correct_option = models.CharField(max_length=1)
 
     def __str__(self):
