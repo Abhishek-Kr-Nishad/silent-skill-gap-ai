@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     
     'rest_framework',
     'learning',
+    'corsheaders',
 
 ]
 
@@ -51,6 +52,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+
+    'corsheaders.middleware.CorsMiddleware',
 ]
 
 ROOT_URLCONF = 'backend.urls'
@@ -124,3 +127,5 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+CORS_ALLOW_ALL_ORIGINS = True#allows all origins to make requests to the backend. In production, you should specify allowed origins for security reasons. react ports consume backend api on port 3000, so we need to allow requests from that origin. You can do this by setting CORS_ALLOWED_ORIGINS = ['http://localhost:3000'] instead of CORS_ALLOW_ALL_ORIGINS = True.

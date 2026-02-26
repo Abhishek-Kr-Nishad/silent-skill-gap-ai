@@ -2,7 +2,7 @@ from django.db import models
 from django.contrib.auth.models import User
 
 
-# 1️⃣ Skill Model
+# 1. Skill Model
 class Skill(models.Model):
     name = models.CharField(max_length=100)
 
@@ -10,7 +10,7 @@ class Skill(models.Model):
         return self.name
 
 
-# 2️⃣ Quiz Question Model
+# 2️.Quiz Question Model
 class QuizQuestion(models.Model):
     skill = models.ForeignKey(Skill, on_delete=models.CASCADE)
     question_text = models.TextField()
@@ -25,7 +25,7 @@ class QuizQuestion(models.Model):
         return self.question_text
 
 
-# 3️⃣ Coding Question Model
+# 3️. Coding Question Model
 class CodingQuestion(models.Model):
     skill = models.ForeignKey(Skill, on_delete=models.CASCADE)
     title = models.CharField(max_length=200)
@@ -37,7 +37,7 @@ class CodingQuestion(models.Model):
         return self.title
 
 
-# 4️⃣ Quiz Attempt Model
+# 4. Quiz Attempt Model
 class QuizAttempt(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     skill = models.ForeignKey(Skill, on_delete=models.CASCADE)
@@ -50,7 +50,7 @@ class QuizAttempt(models.Model):
         return f"{self.user.username} - {self.skill.name} Quiz"
 
 
-# 5️⃣ Coding Attempt Model
+# 5️. Coding Attempt Model
 class CodingAttempt(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     skill = models.ForeignKey(Skill, on_delete=models.CASCADE)
@@ -64,7 +64,7 @@ class CodingAttempt(models.Model):
         return f"{self.user.username} - {self.skill.name} Coding"
 
 
-# 6️⃣ Skill Gap Prediction Result
+# 6️. Skill Gap Prediction Result
 class SkillGapResult(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     skill = models.ForeignKey(Skill, on_delete=models.CASCADE)
